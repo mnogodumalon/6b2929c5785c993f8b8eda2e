@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Ausgeben": "Hand out",
+      "Ausleihe anlegen": "Create rental",
+      "Heute Abholung/Rückgabe": "Pickup/return today",
+      "Heute abholen": "Pick up today",
+      "Heute bringt {0} das Rad zurück.": "Today {0} is returning the bike.",
+      "Heute holen {0} ab — {1} bringt Räder zurück.": "Today {0} are picking up — {1} returning bikes.",
+      "Heute holen {0} ihr Rad ab.": "Today {0} is picking up their bike.",
+      "Heute stehen keine Abholungen oder Rückgaben an.": "No pickups or returns today.",
+      "Heute zurück": "Back today",
+      "Heute zurückgeben": "Return today",
+      "Keine Abholungen heute.": "No pickups today.",
+      "Keine Rückgaben heute.": "No returns today.",
+      "Lege die erste Ausleihe an, dann siehst du hier den Tag.": "Create your first rental to see the day here.",
+      "Ohne Name": "No name",
+      "Rad": "Bike",
+      "Räder nicht bereit": "Bikes not ready",
+      "Unterwegs": "On the road",
+      "Zurücknehmen": "Take back",
+      "bis {0}": "until {0}",
+      "Öffnen": "Open",
+      "— {0} überfällig, Rückgabe war {1}.": "— {0} overdue, return was {1}."
+    }
+  },
+  "v": 1
+}

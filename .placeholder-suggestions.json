@@ -1,0 +1,25 @@
+{
+  "StationenDialog.tsx": {
+    "stationsname": "z. B. Hauptbahnhof Nord",
+    "strasse": "z. B. Bahnhofstraße",
+    "hausnummer": "z. B. 12a",
+    "postleitzahl": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "stellplaetze": "z. B. 20"
+  },
+  "RaederDialog.tsx": {
+    "radnummer": "z. B. RAD-0042",
+    "tagespreis": "z. B. 12,50",
+    "station": "Welche Station?"
+  },
+  "AusleihenDialog.tsx": {
+    "rad": "Welches Rad?",
+    "kunde_vorname": "z. B. Anna",
+    "kunde_nachname": "z. B. Schmidt",
+    "kunde_email": "z. B. anna@beispiel.de",
+    "abholtag": "Wann wird das Rad abgeholt?",
+    "rueckgabetag": "Wann kommt es zurück?",
+    "abholstation": "Welche Station?",
+    "rueckgabestation": "Welche Rückgabestation?"
+  }
+}

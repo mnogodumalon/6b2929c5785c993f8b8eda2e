@@ -1,0 +1,5 @@
+Wir sind ein kleiner Fahrradverleih mit vier Stationen in der Stadt. Jede Station hat eine Adresse, die wir auf einer Karte sehen wollen, und eine Anzahl Stellplätze. Wir haben rund 30 Räder, jedes mit Nummer, Typ (Stadtrad, E-Bike, Lastenrad), Tagespreis und Zustand (bereit, in Wartung, defekt). Ein Rad steht immer an genau einer Station.
+
+Kunden rufen an oder kommen vorbei. Wir legen dann eine Ausleihe an: Rad, Kunde mit Vorname, Nachname, Telefon und E-Mail, Abholtag, Rückgabetag, Abholstation und Rückgabestation. Eine Ausleihe hat den Status reserviert, abgeholt, zurückgegeben oder storniert. Ein Rad darf im selben Zeitraum nur einmal verliehen sein.
+
+Auf der Startseite wollen wir sehen, welche Räder heute abgeholt und welche heute zurückgegeben werden, und die Stationen auf der Karte.

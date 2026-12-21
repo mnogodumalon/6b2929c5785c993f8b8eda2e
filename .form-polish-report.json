@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Stationen": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten einer Station ohne Datums- oder Preisfelder, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Räder": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "zustand"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da es kein Datumspaar und keine Menge gibt, die mit dem Tagespreis verrechnet werden könnte; Stellplätze der Station sind kein Preisfaktor."
+    },
+    "Ausleihen": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "abholtag",
+        "rueckgabetag",
+        "status"
+      ],
+      "computed_keys": [
+        "_ausleihe_dauer_tage",
+        "_ausleihe_gesamtpreis"
+      ],
+      "reason": "Die Dauer ergibt sich aus Abholtag und Rückgabetag, der Gesamtpreis aus Dauer mal Tagespreis des Rads über applookup."
+    }
+  }
+}

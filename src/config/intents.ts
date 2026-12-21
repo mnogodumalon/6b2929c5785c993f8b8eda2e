@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCalendarPlus, IconBike, IconArrowBackUp } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/ausleihe-anlegen', label: { de: 'Ausleihe anlegen', en: 'Create rental' }, icon: IconCalendarPlus, description: 'Freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen' },
+  { path: '/intents/rad-abholen', label: { de: 'Rad ausgeben', en: 'Hand out bike' }, icon: IconBike, description: 'Bei der Abholung die reservierte Ausleihe auf abgeholt setzen' },
+  { path: '/intents/rad-zuruecknehmen', label: { de: 'Rad zurücknehmen', en: 'Take bike back' }, icon: IconArrowBackUp, description: 'Ausleihe auf zurückgegeben setzen, Rad an Rückgabestation, Zustand prüfen' },
   // </custom:intents>
 ];
 
@@ -52,7 +56,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with

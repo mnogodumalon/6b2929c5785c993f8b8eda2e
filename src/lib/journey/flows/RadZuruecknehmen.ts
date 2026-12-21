@@ -2,7 +2,7 @@
  * useRadZuruecknehmenFlow — the plumbing of the flow « Rad zurücknehmen », generated from the plan.
  *
  * Changes `ausleihen`: the record to change is picked (`flow.pick('ausleihen')`), the form is prefilled with its values; ; sets `status` itself.
-Changes `raeder`: the record to change is picked (`flow.pick('raeder')`), the form is prefilled with its values; asks `zustand`, `station`.
+Changes `raeder`: the record to change is picked (`flow.pick('raeder')`), the form is prefilled with its values; asks `station`, `zustand`.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -17,14 +17,14 @@ Changes `raeder`: the record to change is picked (`flow.pick('raeder')`), the fo
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useRadZuruecknehmenFlow({
- *     steps: { ausleihen: 1, raeder: 2, zustand: 3, station: 3 },
+ *     steps: { ausleihen: 1, raeder: 2, station: 3, zustand: 3 },
  *     items: { ausleihen: r => ({ id: r.id, title: fieldText(r, 'kunde_nachname') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     // the record this flow changes: <EntitySelectStep {...flow.picks.ausleihen.select} {...flow.pick('ausleihen')} />
  *     // the record this flow changes: <EntitySelectStep {...flow.picks.raeder.select} {...flow.pick('raeder')} />
- *     <Bound form={flow.forms.raeder} name="zustand" />
  *     <Bound form={flow.forms.raeder} name="station" />
+ *     <Bound form={flow.forms.raeder} name="zustand" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} undo={flow.undo} />}
@@ -142,10 +142,10 @@ export function useRadZuruecknehmenFlow(options: RadZuruecknehmenFlowOptions = {
     messages: only(options.messages as Record<string, string> | undefined, []),
   });
   const raeder = useStepForm('raeder', {
-    fields: ["zustand", "station"],
-    steps: only(steps, ["zustand", "station"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["zustand", "station"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["zustand", "station"]),
+    fields: ["station", "zustand"],
+    steps: only(steps, ["station", "zustand"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["station", "zustand"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["station", "zustand"]),
   });
   const forms: RadZuruecknehmenForms = { ausleihen, raeder };
   // the editor of a list is not a record of its own: the review and the success
@@ -248,8 +248,8 @@ export function useRadZuruecknehmenFlow(options: RadZuruecknehmenFlowOptions = {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('zustand'); if (v !== null && isEmptyValue(raeder.get('zustand'))) (raeder.set as (k: string, v: unknown) => void)('zustand', coerce(raeder, 'zustand', v)); }
     { const v = linkedParams.get('station'); if (v !== null && isEmptyValue(raeder.get('station'))) (raeder.set as (k: string, v: unknown) => void)('station', coerce(raeder, 'station', v)); }
+    { const v = linkedParams.get('zustand'); if (v !== null && isEmptyValue(raeder.get('zustand'))) (raeder.set as (k: string, v: unknown) => void)('zustand', coerce(raeder, 'zustand', v)); }
     return () => { on = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per link
   }, []);
@@ -274,7 +274,7 @@ export function useRadZuruecknehmenFlow(options: RadZuruecknehmenFlowOptions = {
       onSelect: (id: string) => {
         setRaederTargetId(id);
         const rec = picks.raeder.recordOf(id);
-        if (rec) raeder.reset({ zustand: fieldLookup(rec, "zustand")?.key, station: fieldRef(rec, "station"), });
+        if (rec) raeder.reset({ station: fieldRef(rec, "station"), zustand: fieldLookup(rec, "zustand")?.key, });
         // survives a reload: in the draft's side data, and (J-8)
         writeJourneyExtra('rad-zuruecknehmen', 'target:raeder', id);
       },

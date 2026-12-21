@@ -1,7 +1,7 @@
 /**
  * useAusleiheAnlegenFlow — the plumbing of the flow « Ausleihe anlegen », generated from the plan.
  *
- * Writes `ausleihen`: asks `rad`, `kunde_vorname`, `kunde_nachname`, `kunde_telefon`, `kunde_email`, `abholtag`, `rueckgabetag`, `abholstation`, `rueckgabestation`; sets `status` itself.
+ * Writes `ausleihen`: asks `rad`, `abholtag`, `kunde_email`, `abholstation`, `rueckgabetag`, `kunde_telefon`, `kunde_vorname`, `kunde_nachname`, `rueckgabestation`; sets `status` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,19 +16,19 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useAusleiheAnlegenFlow({
- *     steps: { rad: 1, abholstation: 2, rueckgabestation: 3, kunde_vorname: 4, kunde_nachname: 4, kunde_telefon: 4, kunde_email: 4, abholtag: 4, rueckgabetag: 4 },
+ *     steps: { rad: 1, abholstation: 2, rueckgabestation: 3, abholtag: 4, kunde_email: 4, rueckgabetag: 4, kunde_telefon: 4, kunde_vorname: 4, kunde_nachname: 4 },
  *     items: { rad: r => ({ id: r.id, title: fieldText(r, 'radnummer') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.rad.select} {...flow.pick('rad')} />
  *     <EntitySelectStep {...flow.picks.abholstation.select} {...flow.pick('abholstation')} />
  *     <EntitySelectStep {...flow.picks.rueckgabestation.select} {...flow.pick('rueckgabestation')} />
+ *     <Bound form={flow.forms.ausleihen} name="abholtag" />
+ *     <Bound form={flow.forms.ausleihen} name="kunde_email" />
+ *     <Bound form={flow.forms.ausleihen} name="rueckgabetag" />
+ *     <Bound form={flow.forms.ausleihen} name="kunde_telefon" />
  *     <Bound form={flow.forms.ausleihen} name="kunde_vorname" />
  *     <Bound form={flow.forms.ausleihen} name="kunde_nachname" />
- *     <Bound form={flow.forms.ausleihen} name="kunde_telefon" />
- *     <Bound form={flow.forms.ausleihen} name="kunde_email" />
- *     <Bound form={flow.forms.ausleihen} name="abholtag" />
- *     <Bound form={flow.forms.ausleihen} name="rueckgabetag" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -117,10 +117,10 @@ function hasValues(form: StepForm): boolean {
 export function useAusleiheAnlegenFlow(options: AusleiheAnlegenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const ausleihen = useStepForm('ausleihen', {
-    fields: ["rad", "kunde_vorname", "kunde_nachname", "kunde_telefon", "kunde_email", "abholtag", "rueckgabetag", "abholstation", "rueckgabestation"],
-    steps: only(steps, ["rad", "kunde_vorname", "kunde_nachname", "kunde_telefon", "kunde_email", "abholtag", "rueckgabetag", "abholstation", "rueckgabestation"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["rad", "kunde_vorname", "kunde_nachname", "kunde_telefon", "kunde_email", "abholtag", "rueckgabetag", "abholstation", "rueckgabestation"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["rad", "kunde_vorname", "kunde_nachname", "kunde_telefon", "kunde_email", "abholtag", "rueckgabetag", "abholstation", "rueckgabestation"]),
+    fields: ["rad", "abholtag", "kunde_email", "abholstation", "rueckgabetag", "kunde_telefon", "kunde_vorname", "kunde_nachname", "rueckgabestation"],
+    steps: only(steps, ["rad", "abholtag", "kunde_email", "abholstation", "rueckgabetag", "kunde_telefon", "kunde_vorname", "kunde_nachname", "rueckgabestation"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["rad", "abholtag", "kunde_email", "abholstation", "rueckgabetag", "kunde_telefon", "kunde_vorname", "kunde_nachname", "rueckgabestation"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["rad", "abholtag", "kunde_email", "abholstation", "rueckgabetag", "kunde_telefon", "kunde_vorname", "kunde_nachname", "rueckgabestation"]),
   });
   const forms: AusleiheAnlegenForms = { ausleihen };
   // the editor of a list is not a record of its own: the review and the success
@@ -218,12 +218,12 @@ export function useAusleiheAnlegenFlow(options: AusleiheAnlegenFlowOptions = {})
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
+    { const v = linkedParams.get('abholtag'); if (v !== null && isEmptyValue(ausleihen.get('abholtag'))) (ausleihen.set as (k: string, v: unknown) => void)('abholtag', coerce(ausleihen, 'abholtag', v)); }
+    { const v = linkedParams.get('kunde_email'); if (v !== null && isEmptyValue(ausleihen.get('kunde_email'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_email', coerce(ausleihen, 'kunde_email', v)); }
+    { const v = linkedParams.get('rueckgabetag'); if (v !== null && isEmptyValue(ausleihen.get('rueckgabetag'))) (ausleihen.set as (k: string, v: unknown) => void)('rueckgabetag', coerce(ausleihen, 'rueckgabetag', v)); }
+    { const v = linkedParams.get('kunde_telefon'); if (v !== null && isEmptyValue(ausleihen.get('kunde_telefon'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_telefon', coerce(ausleihen, 'kunde_telefon', v)); }
     { const v = linkedParams.get('kunde_vorname'); if (v !== null && isEmptyValue(ausleihen.get('kunde_vorname'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_vorname', coerce(ausleihen, 'kunde_vorname', v)); }
     { const v = linkedParams.get('kunde_nachname'); if (v !== null && isEmptyValue(ausleihen.get('kunde_nachname'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_nachname', coerce(ausleihen, 'kunde_nachname', v)); }
-    { const v = linkedParams.get('kunde_telefon'); if (v !== null && isEmptyValue(ausleihen.get('kunde_telefon'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_telefon', coerce(ausleihen, 'kunde_telefon', v)); }
-    { const v = linkedParams.get('kunde_email'); if (v !== null && isEmptyValue(ausleihen.get('kunde_email'))) (ausleihen.set as (k: string, v: unknown) => void)('kunde_email', coerce(ausleihen, 'kunde_email', v)); }
-    { const v = linkedParams.get('abholtag'); if (v !== null && isEmptyValue(ausleihen.get('abholtag'))) (ausleihen.set as (k: string, v: unknown) => void)('abholtag', coerce(ausleihen, 'abholtag', v)); }
-    { const v = linkedParams.get('rueckgabetag'); if (v !== null && isEmptyValue(ausleihen.get('rueckgabetag'))) (ausleihen.set as (k: string, v: unknown) => void)('rueckgabetag', coerce(ausleihen, 'rueckgabetag', v)); }
     {
       const cur = forms.ausleihen.get('rad');
       const fromLink = linkedParams.get('rad');

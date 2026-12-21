@@ -909,6 +909,7 @@ export const UI_CATALOG: Record<CoreLocale, Record<string, string>> = {
     "vc_loading_versions": "Lade Versionen...",
     "vc_no_previous_versions": "Keine früheren Versionen",
     "vc_error_text": "Fehler aufgetreten",
+    "vc_admin_only": "Das können nur Administratoren dieser Anwendung.",
     "vc_label_initial": "Erstversion",
     "vc_label_update": "Scaffold-Update",
     "vc_label_agent": "KI-Änderung",
@@ -1792,6 +1793,7 @@ export const UI_CATALOG: Record<CoreLocale, Record<string, string>> = {
     "vc_loading_versions": "Loading versions...",
     "vc_no_previous_versions": "No previous versions",
     "vc_error_text": "An error occurred",
+    "vc_admin_only": "Only administrators of this application can do that.",
     "vc_label_initial": "Initial build",
     "vc_label_update": "Scaffold update",
     "vc_label_agent": "AI edit",
@@ -1911,7 +1913,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Bike Rental City Stations",
+    "appgroup": "Bicycle Rental City Stations",
     "apps": {
       "stationen": {
         "name": "Stations",
@@ -1958,7 +1960,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "kunde_vorname": "First Name",
           "kunde_nachname": "Last Name",
           "kunde_telefon": "Phone",
-          "kunde_email": "E-Mail",
+          "kunde_email": "Email",
           "abholtag": "Pickup Date",
           "rueckgabetag": "Return Date",
           "abholstation": "Pickup Station",
@@ -1970,7 +1972,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
             "reserviert": "Reserved",
             "abgeholt": "Picked Up",
             "zurueckgegeben": "Returned",
-            "storniert": "Cancelled"
+            "storniert": "Canceled"
           }
         }
       }

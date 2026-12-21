@@ -393,7 +393,12 @@ export function VersionCheck() {
         credentials: 'include',
         body: JSON.stringify({ appgroup_id: APPGROUP_ID, fix_errors: true }),
       });
-      if (!resp.ok || !resp.body) { setStatus('error'); return; }
+      if (!resp.ok || !resp.body) {
+        // 403: the service lets only the application's administrators update (since 21.12.2026) — say so
+        if (resp.status === 403) setStatusMessage(t('vc_admin_only'));
+        setStatus('error');
+        return;
+      }
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
@@ -488,7 +493,12 @@ export function VersionCheck() {
         setRollbackTarget(null);
         return;
       }
-      if (!resp.ok) { setStatus('error'); setRollbackTarget(null); return; }
+      if (!resp.ok) {
+        if (resp.status === 403) setStatusMessage(t('vc_admin_only'));
+        setStatus('error');
+        setRollbackTarget(null);
+        return;
+      }
 
       // Verify in two dimensions:
       //   - deployed_at must have rotated (S3 actually got the new file)

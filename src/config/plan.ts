@@ -38,10 +38,6 @@ export const PLAN_SUMMARY = "Ich baue die Verwaltung für euren Fahrradverleih: 
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
 export const NOUNS: Record<string, { one: string; many: string }> = {
-  "stationen": {
-    "one": "Station",
-    "many": "Stationen"
-  },
   "raeder": {
     "one": "Rad",
     "many": "Räder"
@@ -49,6 +45,10 @@ export const NOUNS: Record<string, { one: string; many: string }> = {
   "ausleihen": {
     "one": "Ausleihe",
     "many": "Ausleihen"
+  },
+  "stationen": {
+    "one": "Station",
+    "many": "Stationen"
   }
 };
 
@@ -99,12 +99,12 @@ export const FLOW_OWNED: Record<string, Record<string, FlowOwner[]>> = {
     ]
   },
   "raeder": {
-    "zustand": [
+    "station": [
       {
         "slug": "rad-zuruecknehmen"
       }
     ],
-    "station": [
+    "zustand": [
       {
         "slug": "rad-zuruecknehmen"
       }

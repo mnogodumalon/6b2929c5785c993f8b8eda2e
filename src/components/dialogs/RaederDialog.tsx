@@ -357,7 +357,7 @@ export function RaederDialog({ open, onClose, onSubmit, defaultValues, recordId,
         <Label htmlFor="radnummer">{labelFor('radnummer')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="radnummer"
-          placeholder="z. B. RAD-0042"
+          placeholder=""
           value={fields.radnummer ?? ''}
           onChange={e => setFields(f => ({ ...f, radnummer: e.target.value }))}
           required
@@ -425,7 +425,7 @@ export function RaederDialog({ open, onClose, onSubmit, defaultValues, recordId,
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'tagespreis')}
-          placeholder="z. B. 12,50"
+          placeholder=""
           value={fields.tagespreis !== undefined ? fields.tagespreis : (computedValues['tagespreis'] ?? '')}
           onChange={e => setFields(f => ({ ...f, tagespreis: clampNumberValue(formEnhancements, 'tagespreis', e.target.value) }))}
         />
@@ -488,7 +488,7 @@ export function RaederDialog({ open, onClose, onSubmit, defaultValues, recordId,
         <Label htmlFor="station">{labelFor('station')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="station"
-          placeholder="Welche Station?"
+          placeholder=""
           items={stationenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('stationen', r.fields as Record<string, unknown>) || r.record_id,

@@ -43,9 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/ausleihe-anlegen', label: { de: 'Ausleihe anlegen', en: 'Create rental' }, icon: IconCalendarPlus, description: 'Freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen' },
-  { path: '/intents/rad-abholen', label: { de: 'Rad ausgeben', en: 'Hand out bike' }, icon: IconBike, description: 'Bei der Abholung die reservierte Ausleihe auf abgeholt setzen' },
-  { path: '/intents/rad-zuruecknehmen', label: { de: 'Rad zurücknehmen', en: 'Take bike back' }, icon: IconArrowBackUp, description: 'Ausleihe auf zurückgegeben setzen, Rad an Rückgabestation, Zustand prüfen' },
+  { path: '/intents/ausleihe-anlegen', label: { de: 'Ausleihe anlegen', en: 'Create rental' }, icon: IconCalendarPlus, description: { de: 'Freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen', en: 'Select available bike, record customer details, period and stations' } },
+  { path: '/intents/rad-abholen', label: { de: 'Rad ausgeben', en: 'Hand out bike' }, icon: IconBike, description: { de: 'Bei der Abholung die reservierte Ausleihe auf abgeholt setzen', en: 'At pickup, set the reserved rental to picked up' } },
+  { path: '/intents/rad-zuruecknehmen', label: { de: 'Rad zurücknehmen', en: 'Take bike back' }, icon: IconArrowBackUp, description: { de: 'Ausleihe auf zurückgegeben setzen, Rad an Rückgabestation, Zustand prüfen', en: 'Set rental to returned, bike at return station, check condition' } },
   // </custom:intents>
 ];
 
@@ -65,5 +65,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-21T13:31:09+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

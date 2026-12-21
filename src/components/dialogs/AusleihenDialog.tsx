@@ -392,7 +392,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="rad">{labelFor('rad')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="rad"
-          placeholder="Welches Rad?"
+          placeholder=""
           items={raederListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('raeder', r.fields as Record<string, unknown>) || r.record_id,
@@ -412,7 +412,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="kunde_vorname">{labelFor('kunde_vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="kunde_vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.kunde_vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, kunde_vorname: e.target.value }))}
           required
@@ -427,7 +427,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="kunde_nachname">{labelFor('kunde_nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="kunde_nachname"
-          placeholder="z. B. Schmidt"
+          placeholder=""
           value={fields.kunde_nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, kunde_nachname: e.target.value }))}
           required
@@ -457,7 +457,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
           id="kunde_email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna@beispiel.de"
+          placeholder=""
           value={fields.kunde_email ?? ''}
           onChange={e => setFields(f => ({ ...f, kunde_email: e.target.value }))}
         />
@@ -468,7 +468,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="abholtag">{labelFor('abholtag')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="abholtag"
-          placeholder="Wann wird das Rad abgeholt?"
+          placeholder=""
           mode="date"
           value={fields.abholtag ?? null}
           onChange={v => setFields(f => ({ ...f, abholtag: v ?? undefined }))}
@@ -484,7 +484,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="rueckgabetag">{labelFor('rueckgabetag')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="rueckgabetag"
-          placeholder="Wann kommt es zurück?"
+          placeholder=""
           mode="date"
           value={fields.rueckgabetag ?? null}
           onChange={v => setFields(f => ({ ...f, rueckgabetag: v ?? undefined }))}
@@ -500,7 +500,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="abholstation">{labelFor('abholstation')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="abholstation"
-          placeholder="Welche Station?"
+          placeholder=""
           items={stationenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('stationen', r.fields as Record<string, unknown>) || r.record_id,
@@ -520,7 +520,7 @@ export function AusleihenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="rueckgabestation">{labelFor('rueckgabestation')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="rueckgabestation"
-          placeholder="Welche Rückgabestation?"
+          placeholder=""
           items={stationenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('stationen', r.fields as Record<string, unknown>) || r.record_id,

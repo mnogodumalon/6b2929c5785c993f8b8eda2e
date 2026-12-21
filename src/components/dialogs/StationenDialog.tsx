@@ -392,7 +392,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="stationsname">{labelFor('stationsname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="stationsname"
-          placeholder="z. B. Hauptbahnhof Nord"
+          placeholder=""
           value={fields.stationsname ?? ''}
           onChange={e => setFields(f => ({ ...f, stationsname: e.target.value }))}
           required
@@ -407,7 +407,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="strasse">{labelFor('strasse')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="strasse"
-          placeholder="z. B. Bahnhofstraße"
+          placeholder=""
           value={fields.strasse ?? ''}
           onChange={e => onAddressFieldChange("strasse", e.target.value)}
           required
@@ -422,7 +422,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="hausnummer">{labelFor('hausnummer')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="hausnummer"
-          placeholder="z. B. 12a"
+          placeholder=""
           value={fields.hausnummer ?? ''}
           onChange={e => onAddressFieldChange("hausnummer", e.target.value)}
           required
@@ -437,7 +437,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="postleitzahl">{labelFor('postleitzahl')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="postleitzahl"
-          placeholder="z. B. 10115"
+          placeholder=""
           value={fields.postleitzahl ?? ''}
           onChange={e => onAddressFieldChange("postleitzahl", e.target.value)}
           required
@@ -452,7 +452,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="ort">{labelFor('ort')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="ort"
-          placeholder="z. B. Berlin"
+          placeholder=""
           value={fields.ort ?? ''}
           onChange={e => onAddressFieldChange("ort", e.target.value)}
           required
@@ -532,7 +532,7 @@ export function StationenDialog({ open, onClose, onSubmit, defaultValues, record
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'stellplaetze')}
-          placeholder="z. B. 20"
+          placeholder=""
           value={fields.stellplaetze !== undefined ? fields.stellplaetze : (computedValues['stellplaetze'] ?? '')}
           onChange={e => setFields(f => ({ ...f, stellplaetze: clampNumberValue(formEnhancements, 'stellplaetze', e.target.value) }))}
         />

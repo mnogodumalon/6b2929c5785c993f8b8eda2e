@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "rad-reservieren",
+      "component": "RadReservieren",
+      "title": "Rad reservieren",
+      "endpoints": [
+        {
+          "entity": "raeder",
+          "op": "list",
+          "fields": [
+            "radnummer",
+            "typ",
+            "tagespreis",
+            "zustand",
+            "station"
+          ],
+          "scope": "r.v_zustand == 'bereit'",
+          "scope_description": "zeigt nur Räder mit Zustand bereit",
+          "max_records": 500
+        },
+        {
+          "entity": "stationen",
+          "op": "list",
+          "fields": [
+            "stationsname",
+            "strasse",
+            "hausnummer",
+            "postleitzahl",
+            "ort"
+          ],
+          "max_records": 100
+        },
+        {
+          "entity": "ausleihen",
+          "op": "list",
+          "fields": [
+            "rad",
+            "abholtag",
+            "rueckgabetag",
+            "status"
+          ],
+          "scope": "r.v_status not in ['storniert']",
+          "scope_description": "zeigt nur nicht stornierte Ausleihen (für die Belegung im Kalender)",
+          "max_records": 500
+        },
+        {
+          "entity": "ausleihen",
+          "op": "create",
+          "fields": [
+            "rad",
+            "kunde_vorname",
+            "kunde_nachname",
+            "kunde_telefon",
+            "kunde_email",
+            "abholtag",
+            "rueckgabetag",
+            "abholstation",
+            "rueckgabestation"
+          ]
+        }
+      ]
+    }
+  ]
+}

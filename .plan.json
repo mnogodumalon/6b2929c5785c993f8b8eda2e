@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Ich baue die Verwaltung für euren Fahrradverleih: Stationen mit Adresse, Karte und Anzahl Stellplätze, rund 30 Räder mit Nummer, Typ, Tagespreis, Zustand und aktueller Station. Mitarbeiter legen Ausleihen an, wenn Kunden anrufen oder vorbeikommen, mit Rad, Kundendaten, Abhol- und Rückgabetag, Abhol- und Rückgabestation und Status. Ein Rad kann im selben Zeitraum nur einmal verliehen sein. Die Startseite zeigt, welche Räder heute abgeholt und welche heute zurückgegeben werden, dazu die Stationen auf der Karte.",
+    "outside_users": [],
+    "roles": [
+      "Mitarbeiter an den Stationen",
+      "Verleihleitung"
+    ],
+    "main_tasks": [
+      "Ausleihe anlegen",
+      "Abholung und Rückgabe verfolgen",
+      "Räder und Zustand pflegen",
+      "Stationen auf der Karte sehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeiter an den Stationen",
+        "role": "standard",
+        "apps": [
+          "ausleihen",
+          "raeder",
+          "stationen"
+        ]
+      },
+      {
+        "persona": "Verleihleitung",
+        "role": "administrator",
+        "apps": [
+          "ausleihen",
+          "raeder",
+          "stationen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "ausleihe-anlegen",
+      "label": {
+        "de": "Ausleihe anlegen",
+        "en": "Create rental"
+      },
+      "description": "Mitarbeiter legen eine Ausleihe an: freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen. Der Status wird vom System auf reserviert gesetzt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "ausleihen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "rad": "picked",
+            "status": "fixed:reserviert",
+            "abholtag": "user",
+            "kunde_email": "user",
+            "abholstation": "picked",
+            "rueckgabetag": "user",
+            "kunde_telefon": "user",
+            "kunde_vorname": "user",
+            "kunde_nachname": "user",
+            "rueckgabestation": "picked"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `ausleihe-anlegen` — Ausleihe anlegen\nMitarbeiter legen eine Ausleihe an: freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen. Der Status wird vom System auf reserviert gesetzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useAusleiheAnlegenFlow } from '@/lib/journey/flows/AusleiheAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: rad, abholstation, rueckgabestation), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Abholstation wählen und Zeitraum (Abholtag, Rückgabetag) eingeben\n2. Ein bereites Rad wählen, das im Zeitraum nicht verliehen ist\n3. Kundendaten erfassen: Vorname, Nachname, Telefon, E-Mail\n4. Rückgabestation wählen und Ausleihe speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `ausleihen`:\n    - `rad`: from the record the user picks in this flow\n    - `status`: fixed value `reserviert` — set it in the plan step's values, never ask\n    - `abholtag`: the user enters it (bind it through the layer: form.field/…)\n    - `kunde_email`: the user enters it (bind it through the layer: form.field/…)\n    - `abholstation`: from the record the user picks in this flow\n    - `rueckgabetag`: the user enters it (bind it through the layer: form.field/…)\n    - `kunde_telefon`: the user enters it (bind it through the layer: form.field/…)\n    - `kunde_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `kunde_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `rueckgabestation`: from the record the user picks in this flow\n\n## Reads\n- `raeder` columns radnummer, typ, tagespreis, station\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- no_overlap (to=`ausleihen.rueckgabetag`, free=`zurueckgegeben,storniert`, from=`ausleihen.abholtag`, status=`ausleihen.status`, resource=`ausleihen.rad`) — message: „Dieses Rad ist im gewählten Zeitraum schon verliehen.“\n\n## Success page\n- shows: `ausleihen.rad`, `ausleihen.abholtag`, `ausleihen.rueckgabetag`, `ausleihen.status`\n- next flows to offer: `rad-abholen`, `rad-zuruecknehmen`\n\n## Never write these — another flow or a tool owns them\n- `raeder.station` (owner: intent `rad-zuruecknehmen`)\n- `raeder.zustand` (owner: intent `rad-zuruecknehmen`)\n"
+    },
+    {
+      "slug": "rad-abholen",
+      "label": {
+        "de": "Rad ausgeben",
+        "en": "Hand out bike"
+      },
+      "description": "Bei der Abholung wird die reservierte Ausleihe auf abgeholt gesetzt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "ausleihen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:abgeholt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `rad-abholen` — Rad ausgeben\nBei der Abholung wird die reservierte Ausleihe auf abgeholt gesetzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useRadAbholenFlow } from '@/lib/journey/flows/RadAbholen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `ausleihen`: `{...flow.picks.ausleihen.select} {...flow.pick('ausleihen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Reservierte Ausleihe wählen, die heute abgeholt wird\n2. Abholung bestätigen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `ausleihen`:\n    - `status`: fixed value `abgeholt` — set it in the plan step's values, never ask\n\n## Reads\n- `ausleihen` columns rad, kunde_nachname, kunde_vorname, abholtag, abholstation\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Abholung zurücknehmen“ sets status=reserviert\n- shows: `ausleihen.status`\n- next flows to offer: `rad-zuruecknehmen`\n\n## Never write these — another flow or a tool owns them\n- `ausleihen.rad` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.abholtag` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_email` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.abholstation` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.rueckgabetag` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_telefon` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_vorname` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_nachname` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.rueckgabestation` (owner: intent `ausleihe-anlegen`)\n- `raeder.station` (owner: intent `rad-zuruecknehmen`)\n- `raeder.zustand` (owner: intent `rad-zuruecknehmen`)\n"
+    },
+    {
+      "slug": "rad-zuruecknehmen",
+      "label": {
+        "de": "Rad zurücknehmen",
+        "en": "Take bike back"
+      },
+      "description": "Bei der Rückgabe wird die Ausleihe auf zurückgegeben gesetzt und das Rad steht an der Rückgabestation, Zustand wird geprüft.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "ausleihen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:zurueckgegeben"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "raeder",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "station": "user:from_pick:ausleihen.rueckgabestation",
+            "zustand": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `rad-zuruecknehmen` — Rad zurücknehmen\nBei der Rückgabe wird die Ausleihe auf zurückgegeben gesetzt und das Rad steht an der Rückgabestation, Zustand wird geprüft.\n\n## Your hook — import it, never rebuild what it owns\n`import { useRadZuruecknehmenFlow } from '@/lib/journey/flows/RadZuruecknehmen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `ausleihen`: `{...flow.picks.ausleihen.select} {...flow.pick('ausleihen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. This flow CHANGES a record of `raeder`: `{...flow.picks.raeder.select} {...flow.pick('raeder')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Abgeholte Ausleihe wählen\n2. Zustand des Rads angeben (bereit, in Wartung, defekt)\n3. Rückgabe bestätigen, das Rad wechselt zur Rückgabestation\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `ausleihen`:\n    - `status`: fixed value `zurueckgegeben` — set it in the plan step's values, never ask\n- updates `raeder`:\n    - `station`: prefilled from the picked record's `ausleihen.rueckgabestation` by the hook (a path follows each reference), the user may change it — bind it, never set it yourself\n    - `zustand`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `ausleihen` columns rad, kunde_nachname, rueckgabetag, rueckgabestation\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Rücknahme zurücknehmen“ sets status=abgeholt\n- shows: `ausleihen.status`, `raeder.station`, `raeder.zustand`\n- next flows to offer: `ausleihe-anlegen`\n\n## Never write these — another flow or a tool owns them\n- `ausleihen.rad` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.abholtag` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_email` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.abholstation` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.rueckgabetag` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_telefon` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_vorname` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.kunde_nachname` (owner: intent `ausleihe-anlegen`)\n- `ausleihen.rueckgabestation` (owner: intent `ausleihe-anlegen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "abholung-auf-ausgegeben-pruefen",
+      "purpose": "Wenn eine Ausleihe storniert wird, bleibt das Rad unverändert. Dieses Werkzeug ist nicht nötig."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Räder und Stationen als Liste durchsuchen und filtern",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Anzahl Ausleihen je Status oder Station sehen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "ausleihen": {
+      "rad": "intent:ausleihe-anlegen",
+      "status": "intent:rad-zuruecknehmen",
+      "abholtag": "intent:ausleihe-anlegen",
+      "kunde_email": "intent:ausleihe-anlegen",
+      "abholstation": "intent:ausleihe-anlegen",
+      "rueckgabetag": "intent:ausleihe-anlegen",
+      "kunde_telefon": "intent:ausleihe-anlegen",
+      "kunde_vorname": "intent:ausleihe-anlegen",
+      "kunde_nachname": "intent:ausleihe-anlegen",
+      "rueckgabestation": "intent:ausleihe-anlegen"
+    },
+    "raeder": {
+      "station": "intent:rad-zuruecknehmen",
+      "zustand": "intent:rad-zuruecknehmen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Räder, die heute abgeholt werden (Abholtag heute, Status reserviert)",
+      "Räder, die heute zurückgegeben werden (Rückgabetag heute, Status abgeholt)",
+      "Stationen auf der Karte"
+    ],
+    "hints": [
+      "Karte nutzt das Feld Standort auf der Karte der Stationen",
+      "Ausleihen mit Status storniert nicht in den Tageslisten zeigen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": [
+      "test"
+    ]
+  }
+}

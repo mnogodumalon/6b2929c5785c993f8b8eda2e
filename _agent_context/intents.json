@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/ausleihe-anlegen",
+      "label": "Ausleihe anlegen",
+      "description": "Freies Rad wählen, Kundendaten, Zeitraum und Stationen erfassen",
+      "file": "src/pages/intents/AusleiheAnlegenPage.tsx",
+      "summary": "/**\n * Ausleihe anlegen — 4-Schritt-Wizard.\n * Steps: 1) Abholstation & Zeitraum → 2) freies Rad wählen → 3) Kundendaten → 4) Rückgabestation → Prüfen & anlegen.\n * Reads: stationen, raeder, ausleihen (Belegung). Writes: ausleihen (Status fest „reserviert“).\n * Composes: IntentWizardShell, EntitySelectStep, AvailabilityRangePicker, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "AvailabilityRangePicker",
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/rad-abholen",
+      "label": "Rad ausgeben",
+      "description": "Bei der Abholung die reservierte Ausleihe auf abgeholt setzen",
+      "file": "src/pages/intents/RadAbholenPage.tsx",
+      "summary": "/**\n * Rad ausgeben — 2-Schritt-Wizard.\n * Steps: 1) Reservierte Ausleihe wählen → 2) Abholung bestätigen (Status → abgeholt).\n * Reads: ausleihen (rad, kunde_nachname, kunde_vorname, abholtag, abholstation). Writes: ausleihen (status).\n * Composes: IntentWizardShell, EntitySelectStep, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/rad-zuruecknehmen",
+      "label": "Rad zurücknehmen",
+      "description": "Ausleihe auf zurückgegeben setzen, Rad an Rückgabestation, Zustand prüfen",
+      "file": "src/pages/intents/RadZuruecknehmenPage.tsx",
+      "summary": "/**\n * Rad zurücknehmen — 3-Schritt-Wizard.\n * Steps: 1) Abgeholte Ausleihe wählen → 2) Zustand und Rückgabestation des Rads angeben → 3) Rückgabe bestätigen.\n * Reads: ausleihen, raeder, stationen. Writes: ausleihen (status = zurückgegeben), raeder (zustand, station).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, Field, Combobox, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "Combobox",
+        "EntitySelectStep",
+        "Field",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}
